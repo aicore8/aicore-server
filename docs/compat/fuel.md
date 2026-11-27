@@ -8,7 +8,7 @@ A vehicle's fuel (0-100) goes through ai-core, so scripts never read a fuel scri
 
 | Script | Read | Set | Status |
 |---|---|---|---|
-| ai-fuel | `fuel` bag | `fuel` bag | ours |
+| ai-fuel (`provide`s LegacyFuel, ps-fuel, cdn-fuel, qb-fuel: client `GetFuel` / `SetFuel`, a raise only for a new vehicle) | `fuel` bag | `fuel` bag | ours |
 | ox_fuel 1.5.4 | `fuel` bag | `fuel` bag (its server's own way) | written from its source |
 | Renewed-Fuel | `fuel` bag | server export `SetFuel(vehicle, amount)` | written from its docs |
 | codem-xfuelv2 (Codem xFuel V2) | `fuel` bag | server export `SetFuel(vehicle, level)` | written from its docs |
