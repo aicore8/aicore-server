@@ -14,6 +14,8 @@ AI Core is released under the GNU GPL v3 (`LICENSE` in every repository), which 
 | [ox_core](https://github.com/overextended/ox_core) | Overextended | LGPL-3.0 | Data model and server-authoritative design ideas |
 | [ND Core](https://github.com/ND-Framework/ND_Core) | ND Framework | GPL-3.0 | Framework comparison |
 | [vRP](https://github.com/vRP-framework/vRP) | ImagicTheCat | MIT | API of the `vrp` bridge (vRP 1, 2 and 0.5 call style); ai-core ships vRP's `lib/` (Proxy and Tunnel wire format, utils, Luaoop, IDManager, Tools, Lang, Luang), `vRPShared.lua`, `client/vRP.lua` and `cfg/lang/en.lua` with the MIT notice kept |
+| [WHIP](https://github.com/WHIPFX) | Whippy | LGPL-3.0 (code), GPL-3.0 (emote list) | Database health and write retries (`db_health.lua`, `db_guard.lua`) |
+| [Kora Framework](https://github.com/KoraFiveM) | Jamie and Kora contributors | GPL-3.0 | Retry classes of failed writes (`kora_sql`) |
 | [vRP 3](https://github.com/vRP-framework/vRP3-Dev) | vRP Framework | MIT | vRP 3 differences of the `vrp` bridge (`formatNumber`, events) |
 | [htmlEntities-for-lua](https://github.com/TiagoDanin/htmlEntities-for-lua) | Tiago Danin | MIT | `lib/htmlEntities.lua` as vRP ships it |
 
