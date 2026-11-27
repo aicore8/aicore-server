@@ -18,7 +18,7 @@ API facts come from each system's docs and from other bridges that support them 
 
 | System | Side | Give / remove | Has |
 |---|---|---|---|
-| ai-vehiclekeys (default, `provide`s qbx_vehiclekeys) | server | `GiveKeys` / `RemoveKeys` (source, plate) | yes |
+| ai-vehiclekeys (default, `provide`s qbx_vehiclekeys and qb-vehiclekeys) | server | `GiveKeys` / `RemoveKeys` (source, plate) | yes |
 | qbx_vehiclekeys (1.0.3 source) | server | `GiveKeys` / `RemoveKeys` (source, vehicle) | `HasKeys(source, vehicle)`; a plate alone counts as held |
 | qb-vehiclekeys | server | `GiveKeys` / `RemoveKeys` (source, plate) | no |
 | wasabi_carlock | server | `GiveKey` / `RemoveKey` (source, plate) | `HasKey(source, plate)` |
