@@ -53,8 +53,22 @@ await Bun.sleep(3000);
 const started = (log: string, resource: string) =>
   new RegExp(`Started resource ${resource}(\\s|$)`, "m").test(log);
 
+// ai-core starts what stopped with it again itself (`server/dependents.ts`, database ready + 3 s): wait for that
+// first, then ensure only what is still not started (an ensure restarts a started resource and its dependents).
+if (values.from === "ai-core") {
+  const until = Date.now() + 12_000;
+  while (
+    Date.now() < until &&
+    !/started again what stopped with ai-core/.test(logSince())
+  )
+    await Bun.sleep(500);
+}
+
 let missing = [values.from, ...resources];
 for (let attempt = 1; attempt <= Number(values.tries); attempt++) {
+  const log = logSince();
+  missing = missing.filter((r) => !started(log, r));
+  if (missing.length === 0) break;
   for (const resource of missing.filter(
     (r) => r !== values.from || attempt > 1,
   )) {
@@ -63,8 +77,8 @@ for (let attempt = 1; attempt <= Number(values.tries); attempt++) {
     await Bun.sleep(250);
   }
   await Bun.sleep(3000);
-  const log = logSince();
-  missing = missing.filter((r) => !started(log, r));
+  const after = logSince();
+  missing = missing.filter((r) => !started(after, r));
   if (missing.length === 0) break;
   console.log(`try ${attempt}: not started yet: ${missing.join(", ")}`);
 }
