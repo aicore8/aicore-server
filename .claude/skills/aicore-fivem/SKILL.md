@@ -48,4 +48,4 @@ No blind fixes. When the first fix does not work or the cause is not certain fro
 
 ## Lua (bridge only)
 
-The only Lua in the project is ai-core's `bridge/` (ESX/QB/Qbox compatibility). Lua 5.4 with full LuaLS annotations (`.claude/rules/lua-bridges.md`); check it with the Lua language server (VS Code "Lua" or "Qbox Lua" extension) and fix every diagnostic.
+The only Lua in the project is ai-core's `bridge/` (ESX/QB/Qbox compatibility). Lua 5.4 with full LuaLS annotations (`.claude/rules/lua-bridges.md`); check it with `bun run lua-check` (cfx-lua-ls, the `tgiann.cfx-lua-ls` editor extension) and fix every finding.

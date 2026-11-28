@@ -28,6 +28,8 @@ The server data folder of ai-core: a public (GPL-3.0) FiveM framework and script
 3. In this folder: `bun run setup` (clones `packages/` and every `ai-*` resource of `server.cfg`, each its own git repo), then `bun install` and `bun run build`.
 4. Start FXServer (txAdmin) with this folder as the server data folder.
 
+Editor: open this folder in VS Code (or Cursor) and install the recommended extensions it offers: Prettier and oxc for TypeScript, [cfx-lua-ls](https://marketplace.visualstudio.com/items?itemName=tgiann.cfx-lua-ls) for Lua. cfx-lua-ls reads the whole server: framework objects and exports complete with their parameters, `aiLib.` lists only the modules the file's side can load, and FiveM mistakes (natives on the wrong side, unchecked client values, events with the wrong arguments) show as you type. `bun run lua-check` runs the same checks over ai-core's bridge and ai-lib's Lua.
+
 ## Working with an AI
 
 The project is built so that someone who cannot code can ask an AI to change a script or write a new one and get a result that fits. Open this folder in Claude Code (or another agent: it reads `AGENTS.md`) and ask in your own words. The AI finds:

@@ -15,6 +15,7 @@
     "build": "bun tools/run.ts build",
     "typecheck": "bun tools/run.ts typecheck",
     "lint": "bun tools/run.ts lint",
+    "lua-check": "bun tools/lua-check.ts",
     "format": "prettier --write ."
   },
   "devDependencies": {
