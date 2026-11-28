@@ -31,6 +31,8 @@ node_modules/
 .vscode/*
 # Shared editor setting: opens the nested ai-* and packages repos instead of greying them out
 !.vscode/settings.json
+# Shared editor setting: the extensions VS Code offers to install for this workspace
+!.vscode/extensions.json
 .idea/
 Thumbs.db
 desktop.ini
