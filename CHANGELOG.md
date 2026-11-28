@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.5.4](https://github.com/aicore8/aicore-server/compare/v0.5.3...v0.5.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* **tools:** restart.ts waits for ai-core to start its dependents and ensures only what is still stopped ([ba1ace6](https://github.com/aicore8/aicore-server/commit/ba1ace65f4f76857c1069ab69913f9dcb6ee940d))
+
+
+### Documentation
+
+* **compat:** ai-fuel provides LegacyFuel and similar names ([115b48a](https://github.com/aicore8/aicore-server/commit/115b48a5d8a84673f51d210c467d2225a5ad848b))
+* **compat:** ai-vehiclekeys provides qb-vehiclekeys ([858c235](https://github.com/aicore8/aicore-server/commit/858c235fed0a90e6329a48e468d9974281574095))
+* **compat:** ExecuteSql warns once per script ([99627d1](https://github.com/aicore8/aicore-server/commit/99627d17162362875733f9c1999726dbe2101184))
+* **compat:** old qb-core names in the bridge ([bae4761](https://github.com/aicore8/aicore-server/commit/bae4761dcde401c6d4bf6c8094c203fe068191f6))
+* **compat:** QB player vehicle spawns need the panel switch ([7eec163](https://github.com/aicore8/aicore-server/commit/7eec1636e511b681965ba7cef07330f002b583a9))
+* **compat:** QB vehicle spawn callback limits ([e9f4c5d](https://github.com/aicore8/aicore-server/commit/e9f4c5d1d0f9c2997be5cdfb7d98e4b82e226423))
+* **credits:** ai-admin moderation from Kora and WHIP ([91dadf3](https://github.com/aicore8/aicore-server/commit/91dadf35e2171ec36277b1f86c596ce53f62d734))
+* **credits:** esx_rpchat for /do ([0ea13c3](https://github.com/aicore8/aicore-server/commit/0ea13c345cd6a5a8c37e04f4534e5a86be3f72a9))
+* **credits:** every Kora and WHIP feature taken ([262be69](https://github.com/aicore8/aicore-server/commit/262be69ec4cd330f6ddf2f9766852c9ae3ac2753))
+* **credits:** keypad doors, admin helpers, megaphone item ([26be117](https://github.com/aicore8/aicore-server/commit/26be1177ae522b7477be133b28a3da67d6a3a788))
+* database health and write retry rule, WHIP and Kora credits ([df6224d](https://github.com/aicore8/aicore-server/commit/df6224d8e949ae57502932310d0ec41da29ed95f))
+* **rules:** command rate limit ([dc706db](https://github.com/aicore8/aicore-server/commit/dc706db6dfc0715adc000a82a2ecffc26a506069))
+* **rules:** KILL QUERY on timeout, batch marker cleanup, WriteQueue drop note ([53bf84e](https://github.com/aicore8/aicore-server/commit/53bf84ef641837295b99eacf98c0eee53a3947ff))
+* **rules:** lib hands ([69b84e2](https://github.com/aicore8/aicore-server/commit/69b84e256a8c07462db80955c2ffaa7a985fe289))
+* **rules:** point scripts to onWeaponDamage and the bucket change events ([89d1176](https://github.com/aicore8/aicore-server/commit/89d1176866ebc7926c432b6505c8a4ebc5574150))
+* **rules:** timed-out writes may land; retried writes must be absolute or marked ([c6e8185](https://github.com/aicore8/aicore-server/commit/c6e818520ace31d534b09057721442d77f71a7d6))
+
 ## [0.5.3](https://github.com/aicore8/aicore-server/compare/v0.5.2...v0.5.3) (2026-11-19)
 
 
