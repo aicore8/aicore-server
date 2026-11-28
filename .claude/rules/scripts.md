@@ -68,6 +68,8 @@ Every ai-* script is built from the lib and ai-core; nothing here is optional. A
 | Open a bank screen, a banking script's own society balance | lib `banking.open(source)` / `societyBalance(job)` (server) | a banking script's exports; moving job money anywhere but ai-core (`money`) |
 | Money from one account to another (bank transfer, deposit, society) | lib `money.transfer(from, to, amount, reason, fee?)` (one transaction) | a `RemoveMoney` + `AddMoney` pair |
 | A separate world (instanced interior, robbery house) | lib `buckets.acquire(tag)` / `release(id)` (server) | own bucket numbers (`base + n`) |
+| A player hit another player, an NPC, a vehicle or an object (server; a safe zone that stops damage) | lib `onWeaponDamage(fn(hit), { attacker?, victimPlayer?, victim?, weapon?, lethal? })`, `hit.cancel()` only inside the handler (before any await / Wait); `attacker` / `victimPlayer` subscriptions end on drop; deaths stay ai-core's `onPedDeath` data | the raw `weaponDamageEvent`; client-side hit checks reported to the server |
+| A player or entity changed routing bucket (server) | lib `buckets.onPlayerChange(fn, { source?, to?, from? })` / `buckets.onEntityChange(fn, { entity?, to?, from?, type?, playerPeds? })` | a `GetPlayerRoutingBucket` poll; the raw `onPlayerBucketChange` / `onEntityBucketChange` events |
 | Engine happenings | `gameEventTriggered`, `entityDamaged`, server entity events (`aicore-fivem` `events.md`) | polling for them |
 | Settings a server owner tunes | `AdminPanel` + `schema.ts` (`admin-panel.md`); client reads `AdminWorld` | config files, convars, constants |
 | Points, blips, peds of panel records | `RecordObjects` (one record's objects rebuilt per edit) | `points.clear()` + add everything on a change |
