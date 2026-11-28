@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0](https://github.com/aicore8/aicore-server/compare/v0.5.4...v0.6.0) (2026-11-28)
+
+
+### New Features
+
+* **tools:** bun run lua-check checks the Lua with cfx-lua-ls ([c2747f1](https://github.com/aicore8/aicore-server/commit/c2747f11bbdaf9f45f46be2b4e73f3ddb79bb861))
+
+
+### Miscellaneous Chores
+
+* **vscode:** share the recommended extensions, cfx-lua-ls included ([7e24792](https://github.com/aicore8/aicore-server/commit/7e2479221af3831eb586eca58d4ca290ead8f896))
+
 ## [0.5.4](https://github.com/aicore8/aicore-server/compare/v0.5.3...v0.5.4) (2026-11-28)
 
 
