@@ -29,11 +29,13 @@ const AGENT_FILES = [
  * release zip unzipped there (ox_lib's zip also brings cfxlua-require, which it needs; a TGIANN release zip holds
  * the resource as released, built UI included). Each one is installed only while server.cfg ensures it. tgiann-phone's
  * `tgiann-phone-all.zip` also holds tgiann-phone-lib and tgiann-phone-assets: its release workflow keeps that zip on
- * the latest phone release, which a phone-lib release never replaces as latest.
+ * the latest phone release, which a phone-lib release never replaces as latest. `replace` changes a file of the
+ * installed resource (txAdmin's literal `replace_string`: `search` is a regular expression, every match is replaced).
  */
+type Replace = { file: string; search: string; replace: string };
 const STANDALONE: Record<
   string,
-  { src: string; ref: string } | { zip: string }
+  ({ src: string; ref: string } | { zip: string }) & { replace?: Replace[] }
 > = {
   bob74_ipl: { src: "https://github.com/Bob74/bob74_ipl", ref: "master" },
   ox_lib: {
@@ -44,6 +46,18 @@ const STANDALONE: Record<
   },
   "tgiann-media-lib": {
     zip: "https://github.com/TGIANN/tgiann-media-lib/releases/latest/download/tgiann-media-lib.zip",
+    // Photos and videos on Fivemanage (owner decision): its "server" storage refuses the phone's files, and FiveM Stats
+    // is a paid script. The owner pastes the API key into this file.
+    replace: [
+      {
+        file: "configs/configStorageServer.lua",
+        search: 'provider = "fivemstats", path',
+        replace: 'provider = "fivemanage", path',
+      },
+    ],
+  },
+  "tgiann-voice-lib": {
+    zip: "https://github.com/TGIANN/tgiann-voice-lib/releases/latest/download/tgiann-voice-lib.zip",
   },
   "tgiann-phone": {
     zip: "https://github.com/TGIANN/tgiann-phone/releases/latest/download/tgiann-phone-all.zip",
@@ -127,11 +141,19 @@ const yaml = [
   "  # License, slots, endpoints, the database and the server name into the cfg files",
   "  - action: replace_string\n    mode: all_vars\n    file:\n      - ./server.cfg\n      - ./env.cfg\n",
   "  # Third-party resources the server uses",
-  ...standalone.map(([name, from]) =>
-    "zip" in from
-      ? `  - action: download_file\n    url: ${from.zip}\n    path: ./tmp/${name}.zip\n` +
-        `  - action: unzip\n    src: ./tmp/${name}.zip\n    dest: ./resources/[standalone]\n`
-      : `  - action: download_github\n    src: ${from.src}\n    ref: ${from.ref}\n    dest: ./resources/[standalone]/${name}\n`,
+  ...standalone.map(
+    ([name, from]) =>
+      ("zip" in from
+        ? `  - action: download_file\n    url: ${from.zip}\n    path: ./tmp/${name}.zip\n` +
+          `  - action: unzip\n    src: ./tmp/${name}.zip\n    dest: ./resources/[standalone]\n`
+        : `  - action: download_github\n    src: ${from.src}\n    ref: ${from.ref}\n    dest: ./resources/[standalone]/${name}\n`) +
+      (from.replace ?? [])
+        .map(
+          (r) =>
+            `  - action: replace_string\n    mode: literal\n    file: ./resources/[standalone]/${name}/${r.file}\n` +
+            `    search: ${JSON.stringify(r.search)}\n    replace: ${JSON.stringify(r.replace)}\n`,
+        )
+        .join(""),
   ),
   "  # ai-core and its scripts: each one's latest release zip, built and ready (no build tools needed), with its source",
   "  - action: ensure_dir\n    path: ./resources/[ai]\n",

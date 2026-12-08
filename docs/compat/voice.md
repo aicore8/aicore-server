@@ -34,7 +34,7 @@ Status: built and type checked; Legacy runs on the dev server, the features belo
 | tgiann-radio v1 | works | Uses pma-voice's exports; ai-voice's radio effect is turned off while it runs (owner decision) |
 | tgiann-radio-v2 (1.11.0) | needs an in-game test | Routes radio on Mumble itself. ai-voice keeps its members in the voice target while `tgiann-radio-v2:setRadioPressed` is true (members from its local `pma-voice:syncRadioData`) and leaves the radio effect off. Its custom `pma-voice/client/module/tgiann_radio.lua` is not needed; `ai-voice/client/module/tgiann_radio.lua` exists only for its install check (works if `GetResourcePath("pma-voice")` resolves to ai-voice) |
 | tgiann-phone (2.0.0-b8) | needs an in-game test | Routes and filters calls (and its loudspeaker) on Mumble itself. ai-voice keeps the players of `tgiann-phone:voiceTargets` in the voice target and leaves the phone effect off. Its custom `pma-voice/client/init/main.lua` and `client/module/tgiann_phone.lua` are not needed (same install-check file) |
-| tgiann-voice-lib | works on Legacy | Records through the embedded Mumble server; each player keeps channel = server id as with pma. No Mumble on Enhanced |
+| tgiann-voice-lib | works on Legacy, shipped in `resources/[standalone]` | Records through the embedded Mumble server (`mumble_allowExternalConnections true` in server.cfg); each player keeps channel = server id as with pma. No Mumble on Enhanced |
 | lb-phone | needs `clientCalls` | Joins calls through the client export `addPlayerToCall`: turn on "Let players' games join calls". Its own call effect (`Config.Voice.CallEffects = true`) is not detected: turn ai-voice's phone effect off then |
 
 All of these use Mumble client natives: on Enhanced they need `setr sv_mumble true`.

@@ -96,6 +96,18 @@ tasks:
   - action: unzip
     src: ./tmp/tgiann-media-lib.zip
     dest: ./resources/[standalone]
+  - action: replace_string
+    mode: literal
+    file: ./resources/[standalone]/tgiann-media-lib/configs/configStorageServer.lua
+    search: "provider = \"fivemstats\", path"
+    replace: "provider = \"fivemanage\", path"
+
+  - action: download_file
+    url: https://github.com/TGIANN/tgiann-voice-lib/releases/latest/download/tgiann-voice-lib.zip
+    path: ./tmp/tgiann-voice-lib.zip
+  - action: unzip
+    src: ./tmp/tgiann-voice-lib.zip
+    dest: ./resources/[standalone]
 
   - action: download_file
     url: https://github.com/TGIANN/tgiann-phone/releases/latest/download/tgiann-phone-all.zip
