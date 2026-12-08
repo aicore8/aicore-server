@@ -35,8 +35,12 @@ For each "never" in the table, grep its patterns, then read every hit in context
 - Settings: constants or convars a server owner would tune instead of `AdminPanel` + `schema.ts`.
 - Full-screen NUI opened without `hud.hide` or closed without `hud.show`.
 
+## Fix quality: root fix or patch (owner rule, every run)
+
+When the brief contains a change (a diff, a bug fix), judge every fix without being asked. Read the before and after code yourself (`git diff`), never only the author's description, and find the call or order that leaves the state wrong. A fix belongs in the code path that owns the behaviour, so the result reads as if it had been right the first time. Patch signs: a new thread, tick, timer, delay or retry loop that makes the symptom go away; a wait sized to win a race; a one-shot flag or second handler that undoes what the first did; a value reset at load; a guard, `pcall` / `try` or early return that hides why a value is wrong; only the reported case fixed while the same path has others (other direction, framework, state, resolution). Not a patch: waiting on the exact condition the owning flow depends on when the root lies in code the project cannot change; then name where the root is and the evidence. Verdict per fix: ROOT FIX, PATCH (with the root fix and the owning file / function; at least high severity), or WORKAROUND FOR EXTERNAL ROOT.
+
 ## Report
 
-One section per script, worst first. Each finding:
+When the brief had a change, a "Fix quality" section first (one verdict per fix). Then one section per script, worst first. Each finding:
 `file:line` - what the code does - the rule it breaks (scripts.md row or rule file) - the lib / ai-core replacement, with the call to write.
 End with a table: script | findings | most serious. Say "no findings" for a clean script. No style remarks: only rule breaks and real risks.

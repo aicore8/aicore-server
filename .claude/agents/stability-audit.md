@@ -31,6 +31,10 @@ Load and stability:
 - Never touch the server's own database or a running server; never restart resources.
 - Give timings with their input size ("1M entries: 180 ms build, 0.002 ms lookup").
 
+## Fix quality: root fix or patch (owner rule, every run)
+
+When the brief contains a change (a diff, a bug fix), judge every fix without being asked. Read the before and after code yourself (`git diff`), never only the author's description, and find the call or order that leaves the state wrong. A fix belongs in the code path that owns the behaviour, so the result reads as if it had been right the first time. Patch signs: a new thread, tick, timer, delay or retry loop that makes the symptom go away; a wait sized to win a race; a one-shot flag or second handler that undoes what the first did; a value reset at load; a guard, `pcall` / `try` or early return that hides why a value is wrong; only the reported case fixed while the same path has others (other direction, framework, state, resolution). Not a patch: waiting on the exact condition the owning flow depends on when the root lies in code the project cannot change; then name where the root is and the evidence. Verdict per fix: ROOT FIX, PATCH (with the root fix and the owning file / function; at least high severity), or WORKAROUND FOR EXTERNAL ROOT.
+
 ## Report
 
-Sections: Security, Client load, Server load, Sync, Database. Each finding: severity (critical / high / medium / low), `file:line`, what happens at scale or under attack (concrete: "a client sends the net id of another player's vehicle -> ..."), the measured or estimated cost, and the fix in this project's terms (lib helper, rule). Then the benches run or added, with numbers. Then what was checked and found fine, one line each, so the reader sees the coverage.
+Sections: Fix quality (only when the brief has a change: one verdict per fix), Security, Client load, Server load, Sync, Database. Each finding: severity (critical / high / medium / low), `file:line`, what happens at scale or under attack (concrete: "a client sends the net id of another player's vehicle -> ..."), the measured or estimated cost, and the fix in this project's terms (lib helper, rule). Then the benches run or added, with numbers. Then what was checked and found fine, one line each, so the reader sees the coverage.
