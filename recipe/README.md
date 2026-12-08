@@ -19,8 +19,9 @@ The server list name, description, tags, language, banners and Discord link are 
 - `security.cfg`, `misc.cfg`, `permission.cfg`: shared settings. Never loosen `security.cfg`: every ai-* script is written for its strict values.
 - `resources/[ai]/ai-*`: each script from the latest release zip of its repository (built and ready, with its source), so no build tools are needed.
 - `resources/[standalone]/bob74_ipl`: GTA Online interiors and map fixes (github.com/Bob74/bob74_ipl), which ai-* places use (apartments, offices, banks).
-- `resources/[standalone]/sd-phone` and `sd-phone-props`: the phone (github.com/Samuels-Development/sd-phone, GPL-3.0), from its release zip - its source ships no built UI. Every ai-* script reaches it through ai-core's phone layer. Its items are `phone_black` to `phone_yellow`; ai-inventory ships them and the shops sell the black one.
-- `resources/[standalone]/ox_lib`: the library sd-phone needs (3.39 or newer, github.com/overextended/ox_lib). ai-* resources use ai-lib instead, never ox_lib.
+- `resources/[standalone]/tgiann-phone`, `tgiann-phone-lib` and `tgiann-phone-assets`: the phone (github.com/TGIANN/tgiann-phone, GPL-3.0), from the `tgiann-phone-all.zip` of its latest release. Every ai-* script reaches it through ai-core's phone layer. Its items are `phone`, `sim`, `invoice` and `pos_terminal`; ai-inventory ships them, the phone's own Phone Store sells phones and SIM cards, the general stores sell `phone`. `/phoneadmin` opens its admin panel.
+- `resources/[standalone]/tgiann-lib` and `tgiann-media-lib`: the libraries the phone needs (github.com/TGIANN/tgiann-lib, github.com/TGIANN/tgiann-media-lib, LGPL-3.0). tgiann-lib runs on ai-core directly (players, money, jobs, inventory through ai-lib), so it starts after ai-core and ai-lib.
+- `resources/[standalone]/ox_lib`: the library the TGIANN resources need (github.com/overextended/ox_lib). ai-* resources use ai-lib instead, never ox_lib.
 
 Third-party scripts (ESX / QB / Qbox) go into `resources/` with their dependencies; ai-core presents itself as `es_extended`, `qb-core` and `qbx_core`.
 

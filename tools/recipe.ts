@@ -26,8 +26,10 @@ const AGENT_FILES = [
 ];
 /**
  * Third-party resources the server ships with (`resources/[standalone]`, not in git): a repository and branch, or the
- * release zip unzipped there (sd-phone has no usable source tree - it ships no built UI and the phone opens blank;
- * ox_lib's zip also brings cfxlua-require, which it needs). Each one is installed only while server.cfg ensures it.
+ * release zip unzipped there (ox_lib's zip also brings cfxlua-require, which it needs; a TGIANN release zip holds
+ * the resource as released, built UI included). Each one is installed only while server.cfg ensures it. tgiann-phone's
+ * `tgiann-phone-all.zip` also holds tgiann-phone-lib and tgiann-phone-assets: its release workflow keeps that zip on
+ * the latest phone release, which a phone-lib release never replaces as latest.
  */
 const STANDALONE: Record<
   string,
@@ -37,12 +39,14 @@ const STANDALONE: Record<
   ox_lib: {
     zip: "https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip",
   },
-  "sd-phone-props": {
-    src: "https://github.com/Samuels-Development/sd-phone-props",
-    ref: "main",
+  "tgiann-lib": {
+    zip: "https://github.com/TGIANN/tgiann-lib/releases/latest/download/tgiann-lib.zip",
   },
-  "sd-phone": {
-    zip: "https://github.com/Samuels-Development/sd-phone/releases/latest/download/sd-phone.zip",
+  "tgiann-media-lib": {
+    zip: "https://github.com/TGIANN/tgiann-media-lib/releases/latest/download/tgiann-media-lib.zip",
+  },
+  "tgiann-phone": {
+    zip: "https://github.com/TGIANN/tgiann-phone/releases/latest/download/tgiann-phone-all.zip",
   },
 };
 

@@ -6,7 +6,7 @@ Detection order (first running wins): tgiann-phone, lb-phone, gksphone, 17mov_Ph
 
 | Phone | Calls | Status |
 |---|---|---|
-| tgiann-phone 2.0.0-b8 | `GetPhoneNumber`, `GetSourceByNumber`, `HasPhone`, `SendMail({ to, from, subject, message })` (`to` may be a number), `SendSms(from, to, { body })`, `SendNotification(source, { app, title, content })` (lb-phone name it answers too) | written from its source |
+| tgiann-phone 2.2.0 (shipped in `resources/[standalone]`) | `GetPhoneNumber`, `GetSourceByNumber`, `HasPhone`, `SendMail({ to, from, subject, message })` (`to` may be a number), `SendSms(from, to, { body })`, `SendNotification(source, { app, title, content })` (lb-phone name it answers too) | written from its source (2.0.0-b8), calls checked against 2.2.0 |
 | lb-phone | `GetEquippedPhoneNumber`, `GetSourceFromNumber`, `HasPhoneItem`, `SendMail({ to, sender, subject, message })`, `SendMessage(from, to, text)`, `SendNotification(source, { app, title, content })` | untested on ai-core |
 | gksphone (GKSPHONE V2) | `GetPhoneBySource` (number, and has-phone = a number), `GetSourceByPhone`, `SendNewMail(source, { sender, subject, message })` to the number's online player, `SendMessage(from, to, text)` (`{ status }`), `sendNotification(source, { title, message, duration })` | written from its docs (docs.gkshop.org) |
 | 17mov_Phone | `GetNumberFromPlayer` (number, has-phone), `GetPlayerSrcFromActiveNumber`, `Email_SendEmailByNumber(number, sender, subject, message, nil, true)`, `Messages_SendMessageToNumber(to, text, from)` (`{ success }`), `SendNotificationToSrc(source, { app = "SYSTEM", title, message })` | written from its docs (docs.17movement.net/phone) |
@@ -24,7 +24,7 @@ Limits:
 - 17mov_Phone notifications go to its `SYSTEM` app (its app ids are its own, not ours).
 - yseries: the mail sender name also fills the sender address field. The separate `yphone` / `yflip` resources other bridges call with the same export names are not covered (TeamsGG's docs only describe `yseries`).
 - high-phone `sendMail` mails addresses from a sender set up in its mail config, roadphone mails a framework identifier, qs-smartphone mails a server id or address: `mail` answers false on these three. qs-smartphone has no number -> player export (`sourceOf` null).
-- sd-phone (shipped in `resources/[standalone]`, v1.0.10 and up) is picked up by the lb-phone adapter: its fxmanifest has `provide 'lb-phone'` and its `server/compat/lbphone` answers the six exports the adapter calls. It carries no lb-phone `version`, and it reaches AI Core through our own exports for everything else (inventory, keys, banking, dispatch, garages, records...), printing `ai-core (qbx bridge)` on boot.
+- sd-phone (v1.0.10 and up) is picked up by the lb-phone adapter: its fxmanifest has `provide 'lb-phone'` and its `server/compat/lbphone` answers the six exports the adapter calls. It carries no lb-phone `version`, and it reaches AI Core through our own exports for everything else (inventory, keys, banking, dispatch, garages, records...), printing `ai-core (qbx bridge)` on boot.
 - roadphone: the older RoadPhone (same resource name) has none of these server exports; its calls fail and answer null / false.
 - codem-phone: no has-phone export (a number counts); mails and texts reach only an online player (its exports take a server id); `notify` without an `app` answers false (`SendNotify` refuses it, and its app ids are its own).
 
@@ -34,7 +34,7 @@ When the local player opens the phone, ai-core fires the client local event `COR
 
 | Phone | Signal | Source |
 |---|---|---|
-| tgiann-phone | client local `tgiann-phone:hook:visibility (isOpen, onScreen)`, an opening = `isOpen` turning true | its readable `compat/lb-phone/client.lua` (2.0.0-b8) |
+| tgiann-phone | client local `tgiann-phone:hook:visibility (isOpen, onScreen)`, an opening = `isOpen` turning true | its readable `compat/lb-phone/client.lua` (2.0.0-b8, still fired by `client/classes/phoneController.lua` in 2.2.0) |
 | lb-phone | client `lb-phone:phoneToggled (open)`, `open` true (listened to as a local and as a server event) | docs.lbscripts.com/phone/exports/client-events |
 | sd-phone | the same `lb-phone:phoneToggled (open)`, fired by its lb-phone compat layer | its `client/compat/lbphone.lua` (1.0.10) |
 | gksphone | the local player's state bag `phoneOpen` turning true | docs.gkshop.org/gksphone-v2/exports-and-events/state-bags |

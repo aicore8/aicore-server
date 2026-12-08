@@ -83,16 +83,25 @@ tasks:
     src: ./tmp/ox_lib.zip
     dest: ./resources/[standalone]
 
-  - action: download_github
-    src: https://github.com/Samuels-Development/sd-phone-props
-    ref: main
-    dest: ./resources/[standalone]/sd-phone-props
+  - action: download_file
+    url: https://github.com/TGIANN/tgiann-lib/releases/latest/download/tgiann-lib.zip
+    path: ./tmp/tgiann-lib.zip
+  - action: unzip
+    src: ./tmp/tgiann-lib.zip
+    dest: ./resources/[standalone]
 
   - action: download_file
-    url: https://github.com/Samuels-Development/sd-phone/releases/latest/download/sd-phone.zip
-    path: ./tmp/sd-phone.zip
+    url: https://github.com/TGIANN/tgiann-media-lib/releases/latest/download/tgiann-media-lib.zip
+    path: ./tmp/tgiann-media-lib.zip
   - action: unzip
-    src: ./tmp/sd-phone.zip
+    src: ./tmp/tgiann-media-lib.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    url: https://github.com/TGIANN/tgiann-phone/releases/latest/download/tgiann-phone-all.zip
+    path: ./tmp/tgiann-phone.zip
+  - action: unzip
+    src: ./tmp/tgiann-phone.zip
     dest: ./resources/[standalone]
 
   # ai-core and its scripts: each one's latest release zip, built and ready (no build tools needed), with its source
