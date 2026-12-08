@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.0](https://github.com/aicore8/aicore-server/compare/v0.5.4...v0.6.0) (2026-12-08)
+
+
+### New Features
+
+* **recipe:** ship tgiann-phone as the server's phone instead of sd-phone ([62a7195](https://github.com/aicore8/aicore-server/commit/62a7195628d27aa81a86512e2dec4caad9d255e6))
+* **recipe:** tgiann-voice-lib for phone recordings, phone media on Fivemanage ([791cac0](https://github.com/aicore8/aicore-server/commit/791cac032db8e8707b6470d30d36d42d5d81833b))
+* **tools:** bun run lua-check checks the Lua with cfx-lua-ls ([c2747f1](https://github.com/aicore8/aicore-server/commit/c2747f11bbdaf9f45f46be2b4e73f3ddb79bb861))
+
+
+### Miscellaneous Chores
+
+* **vscode:** share the recommended extensions, cfx-lua-ls included ([7e24792](https://github.com/aicore8/aicore-server/commit/7e2479221af3831eb586eca58d4ca290ead8f896))
+
 ## [0.5.4](https://github.com/aicore8/aicore-server/compare/v0.5.3...v0.5.4) (2026-11-28)
 
 
