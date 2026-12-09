@@ -34,7 +34,7 @@ Data without a class is a design bug. Players can download everything in `files`
 - **Panel content**: `data/*.json`, debounced atomic write (temp file + rename + `.bak`).
 - One write in flight per record (`WriteQueue` or a per-record queue); unchanged records are not written; upserts target a real PRIMARY/UNIQUE key.
 
-## Sending (snapshot + delta, HARD RULE)
+## Sending (snapshot + delta)
 
 - A change reaches clients as the changed piece only, and a client updates only what that piece drew (owner rule): one panel record edited = one record patch = that record's points, blips, peds and zones rebuilt (lib `RecordObjects`), never the whole file resent or every record's objects rebuilt. Plan for 10k places: editing one costs one, on the network and on every client. The same holds for server memory (one record re-read, `panel.records`) and for any list a script streams (`AreaStream`, `put` / `remove`).
 - One full snapshot per session or screen, then only changes: `xSet` for a value, `put` (upsert) / `remove` (id) for lists.

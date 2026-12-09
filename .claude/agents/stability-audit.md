@@ -8,7 +8,7 @@ You judge whether ai-* code stays correct, safe and fast on a full server: 2048 
 
 ## Read first
 
-- `CLAUDE.md` (server root), `.claude/rules/fivem-runtime.md` (security model, event gate), `.claude/rules/data-and-sync.md` (snapshot + delta HARD RULE), `.claude/rules/database.md`, `.claude/rules/typescript.md` (tick and allocation rules).
+- `CLAUDE.md` (server root), `.claude/rules/fivem-runtime.md` (security model, event gate), `.claude/rules/data-and-sync.md` (snapshot + delta rule), `.claude/rules/database.md`, `.claude/rules/typescript.md` (tick and allocation rules).
 - The `aicore-fivem` skill: `references/scale.md` (earlier stress findings and the bench setup), `references/sync.md`, `references/statebags.md`, `references/runtime.md`. The `aicore-mysql` skill for SQL.
 
 ## Checks

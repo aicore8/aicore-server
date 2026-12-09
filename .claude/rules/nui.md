@@ -13,7 +13,7 @@ Every NUI follows the `aicore-ui` skill (owner decision): stack, vh scale, CEF 1
 - shadcn/ui on Radix (`radix-ui` package): every control Radix has (Slider, Tabs, ScrollArea, Tooltip, Dialog, Popover, DropdownMenu, Select, Switch, ToggleGroup...) lives in `web/src/components/ui/<name>.tsx`, re-skinned with the TGIANN tokens in vh; never hand-written. `cn()` (clsx + tailwind-merge) and class-variance-authority for variants.
 - TanStack: Router (`@tanstack/react-router`, `createMemoryHistory`, preview seeded from the hash) for which screen or tab is open in any NUI with tabs or sub screens; Virtual (`@tanstack/react-virtual`, a `VirtualList`) for every scrolling list of data; Pacer (`@tanstack/react-pacer`) for throttle and debounce.
 - Redux Toolkit for the screen's data (snapshot + deltas); the router holds only the location.
-- `motion` (`motion/react`): springs with bounce 0, durations from `motion.md`, one sliding selection indicator.
+- `motion` (`motion/react`): springs with bounce 0, durations from `aicore-ui` `references/performance.md`, one sliding selection indicator.
 - Transport `fivem-nui-react` (`useNuiEvent`, `fetchNui` with `mockData` for the browser preview); no hand-written message listeners or `fetch` calls.
 - Icons: Font Awesome named imports (`config.autoAddCss = false`, svg-core CSS in `@layer base`).
 - A package outside this list needs the owner's yes.
@@ -28,5 +28,5 @@ Every NUI follows the `aicore-ui` skill (owner decision): stack, vh scale, CEF 1
 - Texts come from the resource's lang file (sent with the screen's open message), never literals; buttons start with a verb.
 - A screen loads one snapshot and applies deltas; no polling, no refetch after an action.
 - `web/vite.config.ts` `server.fs.allow` lists `".."` and `"../../../../node_modules"`: bun hoists packages (fonts) to the workspace root, and without it the browser preview gets 403 on the font files and screenshots render in a system font (the build is not affected).
-- Before reporting, run the `ux-rules.md` delivery checklist and verify with a browser screenshot (`bun run webdev`, headless Edge or puppeteer, presets in `web/src/dev/preview.ts`).
+- Before reporting, run the delivery checklist in `aicore-ui` `references/ux.md` and verify with a browser screenshot (`bun run webdev`, headless Edge or puppeteer, presets in `web/src/dev/preview.ts`).
 - Every resource with a NUI page sets its layer at client start with `SetNuiZindex(NUI_LAYER.<layer>)` (`@aicore8/shared` `ui.ts`: hud 10, full screens 20, death 25, radial 30, target 35, chat 40, police alerts 50, ai-lib 100): without it the stacking follows load order (a police alert under the HUD). A new page picks the layer it belongs to, never its own number.

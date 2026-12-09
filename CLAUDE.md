@@ -43,7 +43,7 @@ When they conflict, the higher one wins. A skill rule that does not apply here g
 - Security: the server is authoritative and runs with strict security convars (`security.cfg`). Code is written for them; they are never loosened to make a script work.
 - Commits and PRs carry no AI attribution lines. Commit messages are Conventional Commits in English (`feat(scope): ...`, `fix: ...`, `perf:`, `refactor:`, `docs:`, `chore:`, `feat!:` for a breaking change): release-please writes every repository's release notes from them (`README.md` "Releases"), so one commit is one change a server owner can read.
 
-## Data sync (HARD RULE)
+## Data sync
 
 Live data from server to client/NUI goes as snapshot + delta: one full snapshot when a session or screen opens, then only changed rows/fields, only to who needs it (owner, group members, players with the screen open). Banned: "changed, refetch" signals, polling, broadcasting per-player data to everyone (`-1`), resending constant data every tick, action responses carrying the whole screen (they return `{ ok }`). Countdowns and expiry run on the client clock. Read the `aicore-fivem` skill's `references/sync.md` before writing any server→client push.
 

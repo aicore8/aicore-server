@@ -13,4 +13,4 @@ paths:
 - `security.cfg` values are never loosened to make a script work; the script is adapted.
 - A new resource gets its `ensure` line in `server.cfg` after its dependencies, with a short comment saying what it is.
 - OneSync is set from txAdmin's settings, not in cfg.
-- Server list metadata (name, description, tags, language, banner and profile images, Discord link) is managed in the Cfx Portal (https://portal.cfx.re/). FXServer no longer reads `sv_projectName`, `sv_projectDesc`, `tags`, `locale`, `banner_detail`, `banner_connecting`; never add them to a cfg. Blank Portal fields list the server as "Missing server data".
+- Server list metadata (name, description, tags, language, banner and profile images, Discord link) is managed in the Cfx Portal (https://portal.cfx.re/). FXServer ignores `sv_projectName`, `sv_projectDesc`, `tags`, `locale`, `banner_detail`, `banner_connecting`; never add them to a cfg. Blank Portal fields list the server as "Missing server data".
