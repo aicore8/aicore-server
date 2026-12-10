@@ -14,6 +14,15 @@ const SHARED = ["security.cfg", "misc.cfg", "permission.cfg"];
 /** ai-core's `fxDependencies` `/server:<build>`: txAdmin refuses an older FXServer before installing anything. */
 const MIN_FX_VERSION = 38039;
 /**
+ * txAdmin fails a task that runs past its timeout (180 s for downloads, unzip and move_path, 15 s for remove_path,
+ * ensure_dir and replace_string), and its deployer unzipped about 5-20 files a second (the same zip unzips in 3 s under
+ * plain Node and in 7 s inside an FXServer resource): tgiann-phone-all.zip (about 4800 files) took 6 minutes and failed
+ * the install. Every task that touches files gets this timeout instead. One download attempt stays capped at 150 s by
+ * txAdmin's HTTP client whatever the task timeout says.
+ */
+const TASK_TIMEOUT = 1800;
+const timeout = `    timeoutSeconds: ${TASK_TIMEOUT}\n`;
+/**
  * What an AI agent working on the installed server needs (the script update skill and the others, the rules, the
  * `bun tools/*` commands, the adapters' compatibility notes): the same files a hand install has.
  */
@@ -115,7 +124,7 @@ for (const v of [
 writeFileSync("recipe/env.cfg", env);
 
 const move = (src: string, dest: string) =>
-  `  - action: move_path\n    src: ${src}\n    dest: ${dest}\n`;
+  `  - action: move_path\n    src: ${src}\n    dest: ${dest}\n${timeout}`;
 const yaml = [
   "$engine: 3",
   `$minFxVersion: ${MIN_FX_VERSION}`,
@@ -130,7 +139,7 @@ const yaml = [
   "  - action: connect_database",
   "",
   "  # Server files: cfg templates and the files every install shares",
-  `  - action: download_github\n    src: ${SERVER_REPO}\n    ref: main\n    dest: ./tmp/server\n    timeoutSeconds: 300\n`,
+  `  - action: download_github\n    src: ${SERVER_REPO}\n    ref: main\n    dest: ./tmp/server\n${timeout}`,
   ...SHARED.map((f) => move(`./tmp/server/${f}`, `./${f}`)),
   move("./tmp/server/recipe/server.cfg", "./server.cfg"),
   move("./tmp/server/recipe/env.cfg", "./env.cfg"),
@@ -139,31 +148,31 @@ const yaml = [
   "  # Files for working on the server with an AI agent (skills, rules, tools, compatibility notes)",
   ...AGENT_FILES.map((f) => move(`./tmp/server/${f}`, `./${f}`)),
   "  # License, slots, endpoints, the database and the server name into the cfg files",
-  "  - action: replace_string\n    mode: all_vars\n    file:\n      - ./server.cfg\n      - ./env.cfg\n",
+  `  - action: replace_string\n    mode: all_vars\n    file:\n      - ./server.cfg\n      - ./env.cfg\n${timeout}`,
   "  # Third-party resources the server uses",
   ...standalone.map(
     ([name, from]) =>
       ("zip" in from
-        ? `  - action: download_file\n    url: ${from.zip}\n    path: ./tmp/${name}.zip\n` +
-          `  - action: unzip\n    src: ./tmp/${name}.zip\n    dest: ./resources/[standalone]\n`
-        : `  - action: download_github\n    src: ${from.src}\n    ref: ${from.ref}\n    dest: ./resources/[standalone]/${name}\n`) +
+        ? `  - action: download_file\n    url: ${from.zip}\n    path: ./tmp/${name}.zip\n${timeout}` +
+          `  - action: unzip\n    src: ./tmp/${name}.zip\n    dest: ./resources/[standalone]\n${timeout}`
+        : `  - action: download_github\n    src: ${from.src}\n    ref: ${from.ref}\n    dest: ./resources/[standalone]/${name}\n${timeout}`) +
       (from.replace ?? [])
         .map(
           (r) =>
             `  - action: replace_string\n    mode: literal\n    file: ./resources/[standalone]/${name}/${r.file}\n` +
-            `    search: ${JSON.stringify(r.search)}\n    replace: ${JSON.stringify(r.replace)}\n`,
+            `    search: ${JSON.stringify(r.search)}\n    replace: ${JSON.stringify(r.replace)}\n${timeout}`,
         )
         .join(""),
   ),
   "  # ai-core and its scripts: each one's latest release zip, built and ready (no build tools needed), with its source",
-  "  - action: ensure_dir\n    path: ./resources/[ai]\n",
+  `  - action: ensure_dir\n    path: ./resources/[ai]\n${timeout}`,
   ...ensures.map(
     (r) =>
-      `  - action: download_file\n    url: https://github.com/${OWNER}/${r}/releases/latest/download/${r}.zip\n    path: ./tmp/${r}.zip\n` +
-      `  - action: unzip\n    src: ./tmp/${r}.zip\n    dest: ./resources/[ai]\n`,
+      `  - action: download_file\n    url: https://github.com/${OWNER}/${r}/releases/latest/download/${r}.zip\n    path: ./tmp/${r}.zip\n${timeout}` +
+      `  - action: unzip\n    src: ./tmp/${r}.zip\n    dest: ./resources/[ai]\n${timeout}`,
   ),
   "  # Clean up",
-  "  - action: remove_path\n    path: ./tmp\n",
+  `  - action: remove_path\n    path: ./tmp\n${timeout}`,
 ].join("\n");
 writeFileSync("recipe/ai-core.yaml", yaml);
 console.log(

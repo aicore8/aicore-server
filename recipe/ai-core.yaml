@@ -15,53 +15,64 @@ tasks:
     src: https://github.com/aicore8/aicore-server
     ref: main
     dest: ./tmp/server
-    timeoutSeconds: 300
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/security.cfg
     dest: ./security.cfg
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/misc.cfg
     dest: ./misc.cfg
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/permission.cfg
     dest: ./permission.cfg
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/recipe/server.cfg
     dest: ./server.cfg
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/recipe/env.cfg
     dest: ./env.cfg
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/env.example.cfg
     dest: ./env.example.cfg
+    timeoutSeconds: 1800
 
 
   # Files for working on the server with an AI agent (skills, rules, tools, compatibility notes)
   - action: move_path
     src: ./tmp/server/.claude
     dest: ./.claude
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/tools
     dest: ./tools
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/docs/compat
     dest: ./docs/compat
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/CLAUDE.md
     dest: ./CLAUDE.md
+    timeoutSeconds: 1800
 
   - action: move_path
     src: ./tmp/server/AGENTS.md
     dest: ./AGENTS.md
+    timeoutSeconds: 1800
 
   # License, slots, endpoints, the database and the server name into the cfg files
   - action: replace_string
@@ -69,337 +80,432 @@ tasks:
     file:
       - ./server.cfg
       - ./env.cfg
+    timeoutSeconds: 1800
 
   # Third-party resources the server uses
   - action: download_github
     src: https://github.com/Bob74/bob74_ipl
     ref: master
     dest: ./resources/[standalone]/bob74_ipl
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip
     path: ./tmp/ox_lib.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ox_lib.zip
     dest: ./resources/[standalone]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/TGIANN/tgiann-lib/releases/latest/download/tgiann-lib.zip
     path: ./tmp/tgiann-lib.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/tgiann-lib.zip
     dest: ./resources/[standalone]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/TGIANN/tgiann-media-lib/releases/latest/download/tgiann-media-lib.zip
     path: ./tmp/tgiann-media-lib.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/tgiann-media-lib.zip
     dest: ./resources/[standalone]
+    timeoutSeconds: 1800
   - action: replace_string
     mode: literal
     file: ./resources/[standalone]/tgiann-media-lib/configs/configStorageServer.lua
     search: "provider = \"fivemstats\", path"
     replace: "provider = \"fivemanage\", path"
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/TGIANN/tgiann-voice-lib/releases/latest/download/tgiann-voice-lib.zip
     path: ./tmp/tgiann-voice-lib.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/tgiann-voice-lib.zip
     dest: ./resources/[standalone]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/TGIANN/tgiann-phone/releases/latest/download/tgiann-phone-all.zip
     path: ./tmp/tgiann-phone.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/tgiann-phone.zip
     dest: ./resources/[standalone]
+    timeoutSeconds: 1800
 
   # ai-core and its scripts: each one's latest release zip, built and ready (no build tools needed), with its source
   - action: ensure_dir
     path: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-mysql/releases/latest/download/ai-mysql.zip
     path: ./tmp/ai-mysql.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-mysql.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-core/releases/latest/download/ai-core.zip
     path: ./tmp/ai-core.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-core.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-loading/releases/latest/download/ai-loading.zip
     path: ./tmp/ai-loading.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-loading.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-voice/releases/latest/download/ai-voice.zip
     path: ./tmp/ai-voice.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-voice.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-lib/releases/latest/download/ai-lib.zip
     path: ./tmp/ai-lib.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-lib.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-appearance/releases/latest/download/ai-appearance.zip
     path: ./tmp/ai-appearance.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-appearance.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-inventory/releases/latest/download/ai-inventory.zip
     path: ./tmp/ai-inventory.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-inventory.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-chat/releases/latest/download/ai-chat.zip
     path: ./tmp/ai-chat.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-chat.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-hud/releases/latest/download/ai-hud.zip
     path: ./tmp/ai-hud.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-hud.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-vehicles/releases/latest/download/ai-vehicles.zip
     path: ./tmp/ai-vehicles.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-vehicles.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-vehiclekeys/releases/latest/download/ai-vehiclekeys.zip
     path: ./tmp/ai-vehiclekeys.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-vehiclekeys.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-fuel/releases/latest/download/ai-fuel.zip
     path: ./tmp/ai-fuel.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-fuel.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-garages/releases/latest/download/ai-garages.zip
     path: ./tmp/ai-garages.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-garages.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-vehicleshop/releases/latest/download/ai-vehicleshop.zip
     path: ./tmp/ai-vehicleshop.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-vehicleshop.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-vehiclesales/releases/latest/download/ai-vehiclesales.zip
     path: ./tmp/ai-vehiclesales.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-vehiclesales.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-banking/releases/latest/download/ai-banking.zip
     path: ./tmp/ai-banking.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-banking.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-death/releases/latest/download/ai-death.zip
     path: ./tmp/ai-death.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-death.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-police/releases/latest/download/ai-police.zip
     path: ./tmp/ai-police.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-police.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-policealert/releases/latest/download/ai-policealert.zip
     path: ./tmp/ai-policealert.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-policealert.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-prison/releases/latest/download/ai-prison.zip
     path: ./tmp/ai-prison.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-prison.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-doorlock/releases/latest/download/ai-doorlock.zip
     path: ./tmp/ai-doorlock.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-doorlock.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-weathersync/releases/latest/download/ai-weathersync.zip
     path: ./tmp/ai-weathersync.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-weathersync.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-radialmenu/releases/latest/download/ai-radialmenu.zip
     path: ./tmp/ai-radialmenu.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-radialmenu.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-scoreboard/releases/latest/download/ai-scoreboard.zip
     path: ./tmp/ai-scoreboard.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-scoreboard.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-cityhall/releases/latest/download/ai-cityhall.zip
     path: ./tmp/ai-cityhall.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-cityhall.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-management/releases/latest/download/ai-management.zip
     path: ./tmp/ai-management.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-management.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-jobs/releases/latest/download/ai-jobs.zip
     path: ./tmp/ai-jobs.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-jobs.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-mechanic/releases/latest/download/ai-mechanic.zip
     path: ./tmp/ai-mechanic.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-mechanic.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-robberies/releases/latest/download/ai-robberies.zip
     path: ./tmp/ai-robberies.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-robberies.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-pawnshop/releases/latest/download/ai-pawnshop.zip
     path: ./tmp/ai-pawnshop.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-pawnshop.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-smallresources/releases/latest/download/ai-smallresources.zip
     path: ./tmp/ai-smallresources.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-smallresources.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-drugs/releases/latest/download/ai-drugs.zip
     path: ./tmp/ai-drugs.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-drugs.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-exitsleeping/releases/latest/download/ai-exitsleeping.zip
     path: ./tmp/ai-exitsleeping.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-exitsleeping.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-streetraces/releases/latest/download/ai-streetraces.zip
     path: ./tmp/ai-streetraces.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-streetraces.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-properties/releases/latest/download/ai-properties.zip
     path: ./tmp/ai-properties.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-properties.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-target/releases/latest/download/ai-target.zip
     path: ./tmp/ai-target.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-target.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-admin/releases/latest/download/ai-admin.zip
     path: ./tmp/ai-admin.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-admin.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-rental/releases/latest/download/ai-rental.zip
     path: ./tmp/ai-rental.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-rental.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-pedscale/releases/latest/download/ai-pedscale.zip
     path: ./tmp/ai-pedscale.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-pedscale.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   - action: download_file
     url: https://github.com/aicore8/ai-sirens/releases/latest/download/ai-sirens.zip
     path: ./tmp/ai-sirens.zip
+    timeoutSeconds: 1800
   - action: unzip
     src: ./tmp/ai-sirens.zip
     dest: ./resources/[ai]
+    timeoutSeconds: 1800
 
   # Clean up
   - action: remove_path
     path: ./tmp
+    timeoutSeconds: 1800
