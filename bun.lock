@@ -13,7 +13,7 @@
     },
     "packages/build": {
       "name": "@aicore8/build",
-      "version": "0.2.2",
+      "version": "0.2.4",
       "bin": {
         "aicore-client-errors": "clientErrors.ts",
         "aicore-db-types": "dbTypes.ts",
@@ -27,10 +27,10 @@
     },
     "packages/lib": {
       "name": "@aicore8/lib",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "dependencies": {
-        "@aicore8/mysql": "^0.2.0",
-        "@aicore8/shared": "^0.8.0",
+        "@aicore8/mysql": "^0.3.0",
+        "@aicore8/shared": "^0.9.0",
       },
       "devDependencies": {
         "@citizenfx/client": "latest",
@@ -40,7 +40,7 @@
     },
     "packages/mysql": {
       "name": "@aicore8/mysql",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "mysql2": "3.24.5",
       },
@@ -51,7 +51,7 @@
     },
     "packages/shared": {
       "name": "@aicore8/shared",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "devDependencies": {
         "@citizenfx/client": "latest",
         "@citizenfx/server": "latest",
@@ -59,7 +59,7 @@
     },
     "resources/[ai]/ai-admin": {
       "name": "ai-admin",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -80,7 +80,7 @@
     },
     "resources/[ai]/ai-appearance": {
       "name": "ai-appearance",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -105,8 +105,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -135,7 +135,7 @@
     },
     "resources/[ai]/ai-banking": {
       "name": "ai-banking",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -160,8 +160,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -190,7 +190,7 @@
     },
     "resources/[ai]/ai-chat": {
       "name": "ai-chat",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -214,8 +214,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -244,7 +244,7 @@
     },
     "resources/[ai]/ai-cityhall": {
       "name": "ai-cityhall",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -268,8 +268,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -290,7 +290,7 @@
     },
     "resources/[ai]/ai-core": {
       "name": "ai-core",
-      "version": "0.6.3",
+      "version": "0.7.1",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -315,8 +315,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -346,7 +346,7 @@
     },
     "resources/[ai]/ai-death": {
       "name": "ai-death",
-      "version": "0.4.3",
+      "version": "0.5.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -370,8 +370,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -400,7 +400,7 @@
     },
     "resources/[ai]/ai-doorlock": {
       "name": "ai-doorlock",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -421,7 +421,7 @@
     },
     "resources/[ai]/ai-drugs": {
       "name": "ai-drugs",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -443,7 +443,7 @@
     },
     "resources/[ai]/ai-exitsleeping": {
       "name": "ai-exitsleeping",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -465,7 +465,7 @@
     },
     "resources/[ai]/ai-fuel": {
       "name": "ai-fuel",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -486,7 +486,7 @@
     },
     "resources/[ai]/ai-garages": {
       "name": "ai-garages",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -510,8 +510,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -540,7 +540,7 @@
     },
     "resources/[ai]/ai-hud": {
       "name": "ai-hud",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -564,8 +564,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -594,7 +594,7 @@
     },
     "resources/[ai]/ai-inventory": {
       "name": "ai-inventory",
-      "version": "0.6.2",
+      "version": "0.8.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -619,8 +619,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -649,7 +649,7 @@
     },
     "resources/[ai]/ai-jobs": {
       "name": "ai-jobs",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -670,7 +670,7 @@
     },
     "resources/[ai]/ai-lib": {
       "name": "ai-lib",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -694,8 +694,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -720,7 +720,7 @@
     },
     "resources/[ai]/ai-loading": {
       "name": "ai-loading",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -744,8 +744,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -768,7 +768,7 @@
     },
     "resources/[ai]/ai-management": {
       "name": "ai-management",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -789,7 +789,7 @@
     },
     "resources/[ai]/ai-mechanic": {
       "name": "ai-mechanic",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -810,7 +810,7 @@
     },
     "resources/[ai]/ai-mysql": {
       "name": "ai-mysql",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -831,7 +831,7 @@
     },
     "resources/[ai]/ai-pawnshop": {
       "name": "ai-pawnshop",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -852,7 +852,7 @@
     },
     "resources/[ai]/ai-pedscale": {
       "name": "ai-pedscale",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -873,7 +873,7 @@
     },
     "resources/[ai]/ai-police": {
       "name": "ai-police",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -894,7 +894,7 @@
     },
     "resources/[ai]/ai-policealert": {
       "name": "ai-policealert",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -918,8 +918,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -948,7 +948,7 @@
     },
     "resources/[ai]/ai-prison": {
       "name": "ai-prison",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -969,7 +969,7 @@
     },
     "resources/[ai]/ai-properties": {
       "name": "ai-properties",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -991,7 +991,7 @@
     },
     "resources/[ai]/ai-radialmenu": {
       "name": "ai-radialmenu",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1015,8 +1015,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -1045,7 +1045,7 @@
     },
     "resources/[ai]/ai-rental": {
       "name": "ai-rental",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1066,7 +1066,7 @@
     },
     "resources/[ai]/ai-robberies": {
       "name": "ai-robberies",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1087,7 +1087,7 @@
     },
     "resources/[ai]/ai-scoreboard": {
       "name": "ai-scoreboard",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1111,8 +1111,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -1141,7 +1141,7 @@
     },
     "resources/[ai]/ai-sirens": {
       "name": "ai-sirens",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1162,7 +1162,7 @@
     },
     "resources/[ai]/ai-smallresources": {
       "name": "ai-smallresources",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1183,7 +1183,7 @@
     },
     "resources/[ai]/ai-streetraces": {
       "name": "ai-streetraces",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1204,7 +1204,7 @@
     },
     "resources/[ai]/ai-target": {
       "name": "ai-target",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1228,8 +1228,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -1253,7 +1253,7 @@
     },
     "resources/[ai]/ai-vehiclekeys": {
       "name": "ai-vehiclekeys",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1274,7 +1274,7 @@
     },
     "resources/[ai]/ai-vehicles": {
       "name": "ai-vehicles",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -1296,7 +1296,7 @@
     },
     "resources/[ai]/ai-vehiclesales": {
       "name": "ai-vehiclesales",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/mysql": "workspace:*",
@@ -1321,8 +1321,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -1351,7 +1351,7 @@
     },
     "resources/[ai]/ai-vehicleshop": {
       "name": "ai-vehicleshop",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1375,8 +1375,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@aicore8/shared": "workspace:*",
-        "@fontsource/inter": "^5.2.8",
-        "@fontsource/unbounded": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.1",
+        "@fontsource-variable/unbounded": "^5.3.1",
         "@fortawesome/fontawesome-svg-core": "^7.2.0",
         "@fortawesome/free-solid-svg-icons": "^7.2.0",
         "@fortawesome/react-fontawesome": "^3.2.0",
@@ -1405,7 +1405,7 @@
     },
     "resources/[ai]/ai-voice": {
       "name": "ai-voice",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1426,7 +1426,7 @@
     },
     "resources/[ai]/ai-weathersync": {
       "name": "ai-weathersync",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "dependencies": {
         "@aicore8/lib": "workspace:*",
         "@aicore8/shared": "workspace:*",
@@ -1515,9 +1515,9 @@
 
     "@babel/types": ["@babel/types@7.29.11", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.11", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-WCsemW40Cpc6gouC1SrY6PBaZ+oLRlEVY9XBvZBI7il/HyUrb2nJ505wE1MHEFyDZNnrWDEuy4jL50WVHfTTSQ=="],
 
-    "@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+    "@citizenfx/client": ["@citizenfx/client@2.0.38784-1", "", {}, "sha512-Qo4QSB0cwpjGxFRllVHJmY52fFAX4zAiiEoR86lyQgcg5lkBodDNkHjdDrAcSMJLoXDqnqAu2dIy/1EMKTYrEw=="],
 
-    "@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+    "@citizenfx/server": ["@citizenfx/server@2.0.38789-1", "", {}, "sha512-yPchXmRGOqH+fel22Yy/pr+9OHHoork0IDJkmGpM7n2vJJnR5R73c1rmFLqeb6kpRrk4EOroqcLe5UETIte/Hg=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 
@@ -1579,9 +1579,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
-    "@fontsource/inter": ["@fontsource/inter@5.3.0", "", {}, "sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g=="],
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.1", "", {}, "sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ=="],
 
-    "@fontsource/unbounded": ["@fontsource/unbounded@5.3.0", "", {}, "sha512-pPD6hsTnjoQRr6pCsqMHbHBfauB4LZygCNQEUJHu+CO2wzDFHqELEFSG7sTwo5Z5Gr4q3OK0fIILOXBJDv6lcw=="],
+    "@fontsource-variable/unbounded": ["@fontsource-variable/unbounded@5.3.1", "", {}, "sha512-05+bMKGnxFdMNZwlXijz5sETGkd5/pWTGkNPS9FVLzzFmFA/88J8wMBt+vQTT7Ta6dcnXwm7m0h1cWeSVN0/Pw=="],
 
     "@fortawesome/fontawesome-common-types": ["@fortawesome/fontawesome-common-types@7.3.1", "", {}, "sha512-k0C0sdHmZtAo6dRDtd1Z/qcpyHbL0CKsjV8seMY/21xGhY5Wsv0XRmiI/xEEH4y2c9b1+jvgNs/3EqhV27yUEA=="],
 
@@ -2370,6 +2370,170 @@
     "@tailwindcss/oxide-wasm32-wasi/@tybys/wasm-util": ["@tybys/wasm-util@0.10.4", "", { "dependencies": { "tslib": "^2.4.0" }, "bundled": true }, "sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A=="],
 
     "@tailwindcss/oxide-wasm32-wasi/tslib": ["tslib@2.8.1", "", { "bundled": true }, "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="],
+
+    "__NAME__/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "__NAME__/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-admin/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-admin/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-appearance/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-appearance/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-banking/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-banking/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-chat/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-chat/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-cityhall/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-cityhall/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-core/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-core/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-death/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-death/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-doorlock/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-doorlock/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-drugs/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-drugs/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-exitsleeping/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-exitsleeping/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-fuel/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-fuel/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-garages/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-garages/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-hud/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-hud/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-inventory/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-inventory/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-jobs/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-jobs/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-lib/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-lib/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-loading/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-loading/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-management/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-management/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-mechanic/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-mechanic/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-mysql/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-mysql/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-pawnshop/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-pawnshop/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-pedscale/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-pedscale/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-police/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-police/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-policealert/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-policealert/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-prison/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-prison/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-properties/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-properties/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-radialmenu/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-radialmenu/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-rental/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-rental/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-robberies/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-robberies/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-scoreboard/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-scoreboard/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-sirens/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-sirens/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-smallresources/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-smallresources/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-streetraces/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-streetraces/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-target/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-target/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-vehiclekeys/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-vehiclekeys/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-vehicles/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-vehicles/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-vehiclesales/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-vehiclesales/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-vehicleshop/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-vehicleshop/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-voice/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-voice/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
+
+    "ai-weathersync/@citizenfx/client": ["@citizenfx/client@2.0.38781-1", "", {}, "sha512-MzWV1m7xzFHL+g359vHqFa+99w6J4bGU8zNUxNwQCRxcFo+a1MZhKfHF8622GdGbWp9nyPsq02T9QPoMU6DCSw=="],
+
+    "ai-weathersync/@citizenfx/server": ["@citizenfx/server@2.0.38781-1", "", {}, "sha512-kO08NkspRPP0r5KU9GKEKBrPVGp11b7uzWhEmrMxRaH7CN4sTNcxZpBE8LsuiBptUAXh36HR4ISiGFuUtMSJIQ=="],
 
     "micromatch/picomatch": ["picomatch@2.3.2", "", {}, "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA=="],
 
