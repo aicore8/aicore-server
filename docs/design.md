@@ -11,7 +11,7 @@ Neutral near-black surfaces (no blue tint), white text with white-alpha secondar
 ## Token block (every `web/src/index.css`)
 
 ```css
-@import "@fontsource/unbounded/800.css";
+@import "./fontfaces.css"; /* copy src/fontfaces.css from ai-hud (ai-target adds Inter 700 italic) */
 
 :root {
   --green: #36ff9f;
@@ -28,8 +28,8 @@ Neutral near-black surfaces (no blue tint), white text with white-alpha secondar
 }
 
 @theme inline {
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Unbounded", "Inter", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-display: "Unbounded Variable", "Inter Variable", sans-serif;
   --color-tgi-green: var(--green);
   --color-tgi-green-hover: var(--green-hover);
   --color-tgi-green-text: var(--green-text);
@@ -65,7 +65,7 @@ Base layer as in tgiann-multichar `src/index.css`: `*` border colour `rgba(255,2
 
 ## Typography
 
-- Body Inter 400/500/600/700. Display font Unbounded 800 (`font-display`, OFL, stands in for TGIANN's Agrandir: owner decision, Agrandir's licence does not allow shipping it in a public repo), always uppercase, `leading-none`, tracking `-0.01em`.
+- Body Inter 400/500/600/700. Display font Unbounded 800 (`font-display`, OFL, stands in for TGIANN's Agrandir: owner decision, Agrandir's licence does not allow shipping it in a public repo), always uppercase, `leading-none`, tracking `-0.01em`. Both are the variable fonts (`@fontsource-variable/*`, one woff2 per language subset, 11 font files a page instead of 64 static woff2 + woff that every server owner unzips through txAdmin), declared in `src/fontfaces.css` with Inter limited to 400-700 and Unbounded to 800: a weight outside the set falls to the nearest one (`font-extrabold` Inter draws 700, a `font-display` title without a weight class draws 800). Importing the package CSS instead opens 100-900 and changes both.
 - Screen title (top left of a full-screen screen: INVENTORY, CHOOSE CHARACTER) `font-display text-[4.4vh]`, one line of `text-[1.6vh] text-text-2` under it. Panel title (bank "FLEECA BANK", garage "My Vehicles") `font-display text-[1.6vh]`. Section label `text-[1.2vh] uppercase font-semibold text-text-3` (tracking from the base rule, no wide spacing).
 - Values `tabular-nums`; money green only where it is the player's own balance (HUD, bank).
 
