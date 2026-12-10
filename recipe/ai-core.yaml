@@ -173,12 +173,12 @@ tasks:
     timeoutSeconds: 1800
 
   - action: download_file
-    url: https://github.com/aicore8/ai-voice/releases/latest/download/ai-voice.zip
-    path: ./tmp/ai-voice.zip
+    url: https://github.com/TGIANN/tgiann-voice/releases/latest/download/tgiann-voice.zip
+    path: ./tmp/tgiann-voice.zip
     timeoutSeconds: 1800
   - action: unzip
-    src: ./tmp/ai-voice.zip
-    dest: ./resources/[ai]
+    src: ./tmp/tgiann-voice.zip
+    dest: ./resources/[standalone]
     timeoutSeconds: 1800
 
   - action: download_file
