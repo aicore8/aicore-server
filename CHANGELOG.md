@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.0](https://github.com/aicore8/aicore-server/compare/v0.6.0...v0.7.0) (2026-12-11)
+
+
+### New Features
+
+* **voice:** tgiann-voice replaces ai-voice (server.cfg, recipe, docs); one audit per task before the push ([839a840](https://github.com/aicore8/aicore-server/commit/839a840f01538a1fbf1d49801ab2194fb675ba64))
+
+
+### Bug Fixes
+
+* **recipe:** give every download and unzip a 30 minute timeout so tgiann-phone no longer fails the install ([02bdd55](https://github.com/aicore8/aicore-server/commit/02bdd553a2edc4e05d29f309042742f8847f36a5))
+
+
+### Documentation
+
+* fix stale paths and labels in agent instructions ([050109d](https://github.com/aicore8/aicore-server/commit/050109d8d025f7a73bba5e08c116b424e4b20809))
+* run the audits after every bug fix ([61d01bf](https://github.com/aicore8/aicore-server/commit/61d01bf3a884cce9b9e91afef9efa2784a12d2d0))
+* **ui:** variable fonts in the token block, the CEF 103 bold halo is gone on 144 ([fc0f9ca](https://github.com/aicore8/aicore-server/commit/fc0f9caf2a7f3bed9942927c9bd20c14779786d6))
+
 ## [0.6.0](https://github.com/aicore8/aicore-server/compare/v0.5.4...v0.6.0) (2026-12-08)
 
 
