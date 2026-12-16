@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1](https://github.com/aicore8/aicore-server/compare/v0.7.0...v0.7.1) (2026-12-16)
+
+
+### Documentation
+
+* **fivem:** Lua vectors measured on the client too, failed callback ref calls are not printed again ([9f84c92](https://github.com/aicore8/aicore-server/commit/9f84c92382a1f214ac5a2f31ef8507b23261ee22))
+* **fivem:** Lua vectors reach JS as msgpack extensions, read them with lib readVec3 ([9225b70](https://github.com/aicore8/aicore-server/commit/9225b7011f05bb6c8804a86a9c11d32bbabf7e88))
+* **lib:** readVec2, Lua vectors reach JS as msgpack extensions ([0efce02](https://github.com/aicore8/aicore-server/commit/0efce02ef33a96c318a35073b1b6bad4c2a0506d))
+
 ## [0.7.0](https://github.com/aicore8/aicore-server/compare/v0.6.0...v0.7.0) (2026-12-11)
 
 
