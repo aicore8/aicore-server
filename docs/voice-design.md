@@ -1,5 +1,7 @@
 # ai-voice design
 
+Design record. ai-voice is retired: tgiann-voice replaced it (`docs/compat/voice.md`).
+
 ai-voice replaces pma-voice on ai-core servers: proximity voice with ranges, radio with push-to-talk, phone calls and the radio/phone effects, on **FiveM Legacy** (Mumble) and **FiveM for GTAV Enhanced** (server-side voice channels) from one resource. It answers pma-voice's public contract (`provide 'pma-voice'`, exports, state bags, events), so ai-hud and third-party radio and phone scripts keep working unchanged.
 
 Sources: the owner's Enhanced prototype `enhance/.../resources/tgiann-voice` (its `docs/fivem-voice.en.md`, `docs/pma-voice-analiz.md`, `src/`, `ui/`), docs.fivem.net (scripting-manual/voice, developers/legacy-vs-enhanced, read 2026-10-30), pma-voice 7.x as installed in `resources/[standalone]/pma-voice`, the Enhanced server binary (`cfx-server.exe` b110).

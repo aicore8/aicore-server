@@ -46,7 +46,7 @@ AI Core is released under the GNU GPL v3 (`LICENSE` in every repository), which 
 | tgiann-inventory | TGIANN | Proprietary (owner's own script) | Weapon durability and repair kit model and per-weapon wear values of `ai-inventory` (no code taken) |
 | [Discord-Rich-Presence-FiveM](https://github.com/Hjuiihu/Discord-Rich-Presence-FiveM) | Hjuiihu | MIT | Discord Rich Presence setup of `ai-smallresources` (no code taken) |
 | [ars_ambulancejob](https://github.com/Arius-Scripts/ars_ambulancejob) | Arius Scripts | Apache-2.0 | Medical layer adapter |
-| [pma-voice](https://github.com/AvarianKnight/pma-voice) | AvarianKnight | MIT | API `ai-voice` answers |
+| [pma-voice](https://github.com/AvarianKnight/pma-voice) | AvarianKnight | MIT | The voice API our servers answer (today `tgiann-voice`) |
 | [community_bridge](https://github.com/TheOrderFivem/community_bridge) | The Order | GPL-3.0 | Banking script exports for the banking layer adapters |
 | [bob74_ipl](https://github.com/Bob74/bob74_ipl) | Bob74 | MIT | Shipped as is: GTA Online interiors |
 
