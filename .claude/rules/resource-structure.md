@@ -69,5 +69,5 @@ Feature first and colocated: everything of one feature sits in one folder, a hel
 
 ## public/ reaches clients
 
-- Every file in `public/` is in `files` and players can download it. Server-only data (webhooks, API keys, reward tables, price formulas) never goes into `public/`; it goes into a server-side file or a convar in `env.cfg`.
+- Every file in `public/` is in `files` and players can download it. Server-only data (webhooks, API keys, reward tables, price formulas) never goes into `public/`; it goes into a server-side file; webhooks and API keys are panel-edited in the git-ignored `data/secrets.json`, never convars.
 - Stream files (ydr, ytd, ycd, gfx) go into the resource's `stream/` folder, not into the manifest.

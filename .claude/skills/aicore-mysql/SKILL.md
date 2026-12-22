@@ -9,7 +9,7 @@ Project rules first: `.claude/rules/database.md` (engine API, typed access, resu
 
 ## Workflow
 
-1. Know the engine: local development runs MariaDB; servers may run MySQL 8 or MariaDB 10.6+. SQL in a resource must be portable between them.
+1. Know the engine: AI Core needs MariaDB 11.4 or newer (`aicore_setup` reports anything else, MySQL 8 included).
 2. Know the workload: which path is hot (per login, per action, per tick), how many rows it touches, who else writes the table.
 3. Smallest change that solves it; prove it with `EXPLAIN` (MySQL `EXPLAIN ANALYZE`, MariaDB `ANALYZE FORMAT=JSON`), row counts and timings. Seed a separate database for load tests (ai-core `bench/seed.ts`), never the server's own.
 

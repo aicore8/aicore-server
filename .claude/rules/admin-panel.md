@@ -1,8 +1,10 @@
 ---
 paths:
   - "resources/**/server/schema.ts"
+  - "resources/**/server/schema/**"
   - "resources/**/server/admin/**"
   - "resources/**/server/content.ts"
+  - "resources/**/server/content/**"
   - "resources/**/data/*.json"
 ---
 
@@ -15,7 +17,7 @@ Every setting a server owner tunes lives in ai-core's one admin panel (F10 or `/
 - Default places: every place a script ships with in `data/*.json` (counters, NPCs and their headings, parking / spawn / display spots, cameras, zones, blips, models) is a real GTA place players already know. The open-source scripts listed in `CREDITS.md` (QBCore, Qbox and others, the local copies in the research folder) can be checked for places and code examples; a project we learn from gets a line in `CREDITS.md`. Values taken from another script's config are translated to our model: a place ped's z is the floor (lib `LocalPed` creates it at z - 1), so a ped made with `CreatePed(..., coords.z)` gets z + 1, one made with `coords.z - 1` keeps z; a circle or box zone becomes polygon corners.
 - Translating another script's places: a ped `vector4` spawned at z - 1 goes into `ped.coords` unchanged and its xyz is the place's `coords`; a scenario missing from lib `placePed.ts` SCENARIOS takes the nearest listed one (`AA_SMOKE` -> `SMOKING`); a box zone becomes a radius covering it; item names follow ai-inventory's `items.json`: a product is added only when its item exists there.
 
-- Schema in `resource/server/schema.ts` (JSON safe, no functions): `files` (data model per `data/<file>.json`: `settings` = one object whose top-level keys are sections, `records` = `{ key: record }`), `tabs` (one owner task each, icon + label + one-sentence desc), cards (icon, title, desc) with widgets (`text`, `number`, `switch`, `select`, `tags`, `point`, `list`, read-only `info`). A `number` field with `unit: "g"` also shows its value in kg next to it. Any widget may carry `showIf: { path, values }`: it shows only while the value at `path` (read like the field's own path) is one of `values`; give that value a default in `newRecord`. A `select` option may have the value `""` ("none" / "use the script's default"); the widget maps it internally, so a schema writes it plainly.
+- Schema in `resource/server/schema.ts`, or a `schema/` folder past the size limit (JSON safe, no functions): `files` (data model per `data/<file>.json`: `settings` = one object whose top-level keys are sections, `records` = `{ key: record }`), `tabs` (one owner task each, icon + label + one-sentence desc), cards (icon, title, desc) with widgets (`text`, `number`, `switch`, `select`, `tags`, `point`, `list`, read-only `info`). A `number` field with `unit: "g"` also shows its value in kg next to it. Any widget may carry `showIf: { path, values }`: it shows only while the value at `path` (read like the field's own path) is one of `values`; give that value a default in `newRecord`. A `select` option may have the value `""` ("none" / "use the script's default"); the widget maps it internally, so a schema writes it plainly.
 - `resource/server/content.ts`: `export const panel = new AdminPanel(schema)` (lib), then read with `panel.get(file)` and follow `panel.onChange(file, ...)`; never read the data file yourself. A class that parses both (`AppearanceContent` in ai-appearance) keeps the typed values.
 - Data the world needs (blips, store points, prices shown to players) is `sync: "all"`: list the file in `fxFiles`, read it on the client with `new AdminWorld([files])` (the cached file, then the changes since start, then live changes). Everything else is `sync: "admin"` and never reaches non-admins.
 - Every text is a lang key in the script's own `locales/en.json`; generic panel words (Save, Delete, errors) come from ai-core's.

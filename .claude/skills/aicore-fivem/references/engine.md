@@ -52,7 +52,7 @@ Engine behaviour, native pitfalls and network patterns found while building ai-c
 
 - The server reads a fresh server-created vehicle's plate (`GetVehicleNumberPlateText`) as empty until the owner client's first sync: set the plate on the server and wait until it reads back before anything keys on it (vehicle keys, garages).
 
-- Strict entity lockdown: networked entities are created on the server (`CreateVehicleServerSetter`, `CreatePed`, `CreateObjectNoOffset`); clients create only local (`isNetwork = false`) entities. Wait for `DoesEntityExist` after creating; a client waits for a server entity with `NetworkDoesEntityExistWithNetworkId(netId)` before `NetToVeh`.
+- Entity lockdown (`relaxed`: scripts may not create networked entities on a client): networked entities are created on the server (`CreateVehicleServerSetter`, `CreatePed`, `CreateObjectNoOffset`); clients create only local (`isNetwork = false`) entities. Wait for `DoesEntityExist` after creating; a client waits for a server entity with `NetworkDoesEntityExistWithNetworkId(netId)` before `NetToVeh`.
 - Server-side `GetVehiclePedIsIn(ped, true)` does not return the vehicle the ped sits in (the "last vehicle" is written only when leaving); replication lags at high ping, so wait instead of checking once.
 - Server-side vehicle health natives return 0 until a client owns the entity (`NetworkGetEntityOwner === -1`): never judge "wrecked" on an unowned entity.
 - `NetworkDoesNetworkIdExist` + `NetToVeh` spam warnings out of scope; check `NetworkDoesEntityExistWithNetworkId` first.
@@ -102,7 +102,7 @@ Engine behaviour, native pitfalls and network patterns found while building ai-c
 
 ## Audio submixes
 
-- FiveM has 40 audio submix slots (`kSubmixCount` in NuiAudioSink.cpp), shared with the game's own audio. Past the limit `CreateAudioSubmix` returns -1 ("Exceeded maximum number of audio submixes"); older builds overwrote memory (the "voice bugs out" reports). A submix is cached by name for the game session and can never be deleted: create each once, reuse by name (ai-voice's submix registry), and a disabled submix frees its slot only after the player restarts the game.
+- FiveM has 40 audio submix slots (`kSubmixCount` in NuiAudioSink.cpp), shared with the game's own audio. Past the limit `CreateAudioSubmix` returns -1 ("Exceeded maximum number of audio submixes"); older builds overwrote memory (the "voice bugs out" reports). A submix is cached by name for the game session and can never be deleted: create each once, reuse by name (tgiann-voice's submix registry), and a disabled submix frees its slot only after the player restarts the game.
 
 ## Discord Rich Presence
 

@@ -9,7 +9,7 @@ The project's own rules come first: `CLAUDE.md` (goals, process), `.claude/rules
 
 ## Hard rules
 
-1. **Server authoritative, strict security.** `security.cfg` runs strict entity lockdown, state bag strict mode and request-control filtering; code is written for it, never loosened. Networked entities are created on the server; clients ask through validated callbacks (lib `onClientCallback` / `onClientEvent` gate).
+1. **Server authoritative, strict security.** `security.cfg` runs relaxed entity lockdown (script entities only on the server; the game's own ambient peds and traffic are client-created), state bag strict mode and request-control filtering; code is written for it, never loosened. Networked entities are created on the server; clients ask through validated callbacks (lib `onClientCallback` / `onClientEvent` gate).
 2. **Snapshot + delta.** Live server data reaches clients as one snapshot, then only changes, only to who needs it. No polling, no "changed, refetch" signals, no per-player data to `-1`, no constant data per tick; action answers are `{ ok }`. Read `references/sync.md` before writing any server -> client push.
 3. **Our lib, not ox_lib.** ai-* resources use `@aicore8/lib` (callbacks, keybinds, zones, prompts, menu, inventory, vehicle keys, commands). Missing helper? Add it to the lib.
 4. **Scale first.** Plan every system for millions of records and 2048 players online; never walk every online player on a frequent path (lib `online`, `playersNear`); benchmark collection helpers (`references/scale.md`).
@@ -40,12 +40,12 @@ It prints the function name FiveM really generates, hash, arguments, return type
 
 ## Server commands (RCON)
 
-From the server folder: `bun tools/rcon.ts --log ../default/logs/fxserver.log --wait 3 "ensure ai-core"`. After a build, `refresh` (new files or manifest changes), `ensure` the resource and search the log for `SCRIPT ERROR`, `Failed to load script` and `[client error]`, not only "Started". Restarting a resource stops its dependents: ensure them again.
+From the server folder: `bun tools/rcon.ts --log ../default/logs/fxserver.log --wait 3 "ensure ai-core"`. After a build, `refresh` (new files or manifest changes), `ensure` the resource and search the log for `SCRIPT ERROR`, `Failed to load script` and `[client error]`, not only "Started". Restarting a resource stops its dependents: restart ai-core with `bun tools/restart.ts` (one other resource: `--from <resource>`), which checks every start and ensures only what is still stopped, never with a hand-made `ensure` loop.
 
 ## Debugging an in-game bug
 
 No blind fixes. When the first fix does not work or the cause is not certain from the code, measure: add temporary logs at each step of the failing path (inputs, branch decisions, entities with owner and network state, state before and after the suspect call), one prefix per hunt, each line marked `// DEBUG`; ask the tester for the exact steps and the console lines (F8 client, server console); decide the fix from that data. Label an unconfirmed fix as unconfirmed and remove every `// DEBUG` line once it is confirmed.
 
-## Lua (bridge only)
+## Lua
 
-The only Lua in the project is ai-core's `bridge/` (ESX/QB/Qbox compatibility). Lua 5.4 with full LuaLS annotations (`.claude/rules/lua-bridges.md`); check it with `bun run lua-check` (cfx-lua-ls, the `tgiann.cfx-lua-ls` editor extension) and fix every finding.
+The only Lua in the project is ai-core's `bridge/` (ESX / QB / Qbox / vRP compatibility) and ai-lib's Lua side (`resources/[ai]/ai-lib/init.lua`, `lua/`), the lib for Lua resources. Lua 5.4 with full LuaLS annotations (`.claude/rules/lua-bridges.md`); check it with `bun run lua-check` (cfx-lua-ls, the `tgiann.cfx-lua-ls` editor extension) and fix every finding.

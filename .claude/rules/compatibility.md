@@ -3,7 +3,7 @@ paths:
   - "resources/**/integrations/**"
   - "resources/**/bridge/**"
   - "resources/**/adapters/**"
-  - "packages/lib/src/**/targets.ts"
+  - "packages/lib/src/**/targets/**"
   - "docs/compat/**"
 ---
 

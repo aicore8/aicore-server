@@ -22,7 +22,7 @@ What FiveM for GTAV Enhanced (early access, server `cfx-server`) adds or changes
 - Scripts never call these hashes themselves: lib server `enhanced` holds them behind its probes (null / false on Legacy). Where ai-* uses it: ai-vehicles / ai-garages store and restore windows, tyres, wheels, lights, bumpers and tank (`damage` column; deformation is left out, rfc #649), ai-mechanic writes repairs from the server as well as through the owner client, ai-prison catches escapes at the area's colshape exit (the 10 s check stays). Colshapes themselves are not Enhanced-only (below).
 - Tyre / wheel indexes of the server natives are not documented (GTA's are 0 LF, 1 RF, 2 LM, 3 RM, 4 LR, 5 RR, so a car's rear tyres are 4 and 5; the synced order may differ): lib `enhanced` walks every index up to 15. `GET_VEHICLE_NUMBER_OF_WHEELS` reads 0 until the owner's first sync and for boats, so their damage is never stored.
 - BOOL results come back as `1` / `0` in JS (`engine.md`): read every Enhanced BOOL as truthy, never `=== true` or `typeof === "boolean"` (the by-hash `_r` marker is the one `IsPlayerAceAllowed` uses; the falsy form on Enhanced is not seen yet). Probe a by-hash native by "the call did not throw", on an entity a client owns.
-- Gate by feature, never by a version string: probe once at start and cache the answer. ai-voice's probe creates two voice channels inside `try`; a Legacy server throws on the unknown hash.
+- Gate by feature, never by a version string: probe once at start and cache the answer. tgiann-voice's probe creates two voice channels inside `try`; a Legacy server throws on the unknown hash.
 - Without the feature the existing path stays, unchanged: Legacy servers keep working on the same code.
 - Lua on Enhanced resolves a missing global by name on first use (`Citizen.LoadNative` in the `_G` metatable) **[binary]**, so a Lua bridge checks `if SetVehicleFixed then` before calling.
 
@@ -55,7 +55,7 @@ What FiveM for GTAV Enhanced (early access, server `cfx-server`) adds or changes
 - The proximity range sets how far a player is heard, as on Legacy.
 - `SetPlayerVoiceProximityRange(playerSrc, range)` (server) shortens how far one player is heard in every spatial channel: the smaller of this range and the channel's `maxDistance`; 0 uses the channel's distance. It does not change how far the player hears others.
 - Voice relevancy follows OneSync relevancy.
-- ai-voice uses it (`server/routing/enhanced.ts`): with the native one spatial channel per routing bucket (maxDistance `RANGE_MAX`) and each player's range on the player; without it (older Enhanced builds) the old one channel per range. The probe calls it for server id 0 inside `try`.
+- tgiann-voice uses it (`resource/server/routing/enhanced.ts`): with the native one spatial channel per routing bucket (maxDistance `RANGE_MAX`) and each player's range on the player; without it (older Enhanced builds) the old one channel per range. The probe calls it for server id 0 inside `try`.
 
 ## Events
 

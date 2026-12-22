@@ -67,7 +67,7 @@ grep -rln "<name>" "resources/[ai]/ai-core/resource" "resources/[ai]/ai-core/bri
 | Emotes, hands up | `resource/client/gestures.ts` | `docs/compat/gestures.md` |
 | Time and weather | `resource/server/world.ts`, `resource/client/world.ts` | `docs/compat/weather.md` |
 | HUD | `resource/client/hud.ts` | |
-| Voice, chat | ai-voice (pma-voice API), ai-chat (`chat` API) | `docs/compat/voice.md`, `chat.md` |
+| Voice, chat | tgiann-voice (pma-voice API), ai-chat (`chat` API) | `docs/compat/voice.md`, `chat.md` |
 | ESX / QB / Qbox use | `bridge/` | `docs/compat/bridge.md`, `frameworks.md` |
 
 - For every export, event and callback an adapter calls or listens to, check the new version: still there, same arguments, same return shape, same timing. Escrowed code: check the readable files and the vendor's docs; list what cannot be verified.
