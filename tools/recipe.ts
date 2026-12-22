@@ -65,6 +65,9 @@ const STANDALONE: Record<
       },
     ],
   },
+  "tgiann-voice": {
+    zip: "https://github.com/TGIANN/tgiann-voice/releases/latest/download/tgiann-voice.zip",
+  },
   "tgiann-voice-lib": {
     zip: "https://github.com/TGIANN/tgiann-voice-lib/releases/latest/download/tgiann-voice-lib.zip",
   },

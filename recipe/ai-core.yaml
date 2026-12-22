@@ -123,6 +123,15 @@ tasks:
     timeoutSeconds: 1800
 
   - action: download_file
+    url: https://github.com/TGIANN/tgiann-voice/releases/latest/download/tgiann-voice.zip
+    path: ./tmp/tgiann-voice.zip
+    timeoutSeconds: 1800
+  - action: unzip
+    src: ./tmp/tgiann-voice.zip
+    dest: ./resources/[standalone]
+    timeoutSeconds: 1800
+
+  - action: download_file
     url: https://github.com/TGIANN/tgiann-voice-lib/releases/latest/download/tgiann-voice-lib.zip
     path: ./tmp/tgiann-voice-lib.zip
     timeoutSeconds: 1800
@@ -170,15 +179,6 @@ tasks:
   - action: unzip
     src: ./tmp/ai-loading.zip
     dest: ./resources/[ai]
-    timeoutSeconds: 1800
-
-  - action: download_file
-    url: https://github.com/TGIANN/tgiann-voice/releases/latest/download/tgiann-voice.zip
-    path: ./tmp/tgiann-voice.zip
-    timeoutSeconds: 1800
-  - action: unzip
-    src: ./tmp/tgiann-voice.zip
-    dest: ./resources/[standalone]
     timeoutSeconds: 1800
 
   - action: download_file
