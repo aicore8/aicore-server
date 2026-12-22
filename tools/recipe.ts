@@ -91,7 +91,7 @@ const version = (
 )["."];
 const ensures = [...cfg.matchAll(/^ensure (ai-[\w-]+)/gm)].map((m) => m[1]);
 const standalone = Object.entries(STANDALONE).filter(([name]) =>
-  new RegExp(`^ensure ${name}\\b`, "m").test(cfg),
+  new RegExp(`^ensure ${name}(?![\\w-])`, "m").test(cfg),
 );
 
 mkdirSync("recipe", { recursive: true });
