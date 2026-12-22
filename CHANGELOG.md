@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.1](https://github.com/aicore8/aicore-server/compare/v0.7.0...v0.7.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **recipe:** a library no longer pulls in the script whose name it starts with, and the README lists tgiann-voice ([8796625](https://github.com/aicore8/aicore-server/commit/87966252613ab27a9bb8ff567a3812b4eed3676e))
+* **recipe:** keep tgiann-voice when the recipe is written again ([42916d3](https://github.com/aicore8/aicore-server/commit/42916d3453c790c8f7ab42a2b9a3eb8a1efcdf7d))
+
+
+### Documentation
+
+* **fivem:** Lua vectors measured on the client too, failed callback ref calls are not printed again ([9f84c92](https://github.com/aicore8/aicore-server/commit/9f84c92382a1f214ac5a2f31ef8507b23261ee22))
+* **fivem:** Lua vectors reach JS as msgpack extensions, read them with lib readVec3 ([9225b70](https://github.com/aicore8/aicore-server/commit/9225b7011f05bb6c8804a86a9c11d32bbabf7e88))
+* **lib:** readVec2, Lua vectors reach JS as msgpack extensions ([0efce02](https://github.com/aicore8/aicore-server/commit/0efce02ef33a96c318a35073b1b6bad4c2a0506d))
+* **rules:** match the rules and notes to the current code ([e1eb440](https://github.com/aicore8/aicore-server/commit/e1eb440d2f92ff2aa296353caa4029ad20880e41))
+* voice is tgiann-voice, framework UI is drawn by ai-lib ([9e7f397](https://github.com/aicore8/aicore-server/commit/9e7f3976672266e08046abea5de17d3a68d92bc4))
+
 ## [0.7.0](https://github.com/aicore8/aicore-server/compare/v0.6.0...v0.7.0) (2026-12-11)
 
 
